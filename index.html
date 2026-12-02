@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Adam Ross Nelson JD PhD">
-<meta name="dcterms.date" content="2026-11-11">
+<meta name="dcterms.date" content="2026-12-02">
 <meta name="keywords" content="chi2, reproducible, Quarto, Python, DSHB">
 
 <title>A Five Sentence Term Paper Using Chi2 Analysis</title>
@@ -150,6 +150,14 @@ div.csl-indent {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./workable.html"> 
+<span class="menu-text">Workable</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./upgraded.html"> 
+<span class="menu-text">Upgraded</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -207,7 +215,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 11, 2026</p>
+      <p class="date">December 2, 2026</p>
     </div>
   </div>
   
@@ -241,7 +249,7 @@ div.csl-indent {
 </section>
 <section id="method-data" class="level1">
 <h1>Method + Data</h1>
-<div id="10b01998" class="cell" data-execution_count="1">
+<div id="5858dee6" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
@@ -257,7 +265,7 @@ div.csl-indent {
 </section>
 <section id="results" class="level1">
 <h1>Results</h1>
-<div id="9d62cb00" class="cell" data-execution_count="2">
+<div id="545bcd41" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Conduct the chi2 with chi2_contingency by passing the observed</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>x2, pval, degf, _ <span class="op">=</span> chi2_contingency(</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    pd.crosstab(</span>
@@ -373,7 +381,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
+      var filterRegex = new RegExp("https:\/\/adamrossnelson\.github\.io\/five-sent-chi2\/");
     var isInternal = (href) => {
         return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
