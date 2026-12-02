@@ -1,0 +1,145 @@
+---
+title: "A Five Sentence Term Paper Using Chi2 Analysis"
+date: today
+execute:
+  echo: true
+author:
+  - name: Adam Ross Nelson JD PhD
+    affiliation:
+      - name: University of Wisconsin Madison
+abstract: >
+  In our research we study, with a poetic balance of levity and clarity, the process of conducting a chi2 analysis using Python, Quarto, the command line environment in a concerted manner such that our work will be fully reproducible.
+keywords:
+  - chi2
+  - reproducible
+  - Quarto
+  - Python
+  - DSHB
+status: "Draft"
+bibliography: references.bib
+engine: jupyter
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: true
+    number-sections: true
+  docx:
+    toc: true
+    number-sections: true
+format-links:
+  - html
+  - format: pdf
+    text: Download PDF
+    icon: file-pdf
+  - format: docx
+    text: Download Word
+    icon: file-word
+---
+
+# Introduction + Background
+
+Many scientists for decades have pondered if it might be possible to create an app that would snap a photo of a book and then tell the app's user information about that book including, for example, its **genre** which is the question we present and study in this paper.
+
+::: {.callout-note}
+## A Five Sentence Term Paper
+
+This paper is intentionally brief. Its purpose is to demonstrate a *reproducible* workflow from data to conclusion, not to settle the question of book genre prediction once and for all.
+:::
+
+# Literature Review
+
+Others have previously studied how machine learning algorithms may predict information about a book including a book's genre [@vayadande2024book; @julian2024machine].
+
+# Method + Data
+
+## Tools and Data
+
+Our analysis relies on a small set of tools:
+
+1. Python libraries
+    - `pandas` for loading and cross-tabulating the data
+    - `seaborn` and `matplotlib` for visualization
+    - `scipy` for the chi2 test of independence
+2. Publishing tools
+    - [Quarto](https://quarto.org) for reproducible publishing
+    - The command line for rendering to html, pdf, and word
+
+```{python}
+#| label: setup
+#| warning: false
+#| message: false
+import pandas as pd
+import numpy as np
+import seaborn as sns
+from scipy.stats import chi2_contingency
+
+from IPython.display import display, Markdown
+import matplotlib.pyplot as plt
+
+domain = 'https://raw.githubusercontent.com/'
+path = "adamrossnelson/confident/refs/heads/main/data/"
+file = "confident_fictional_books.csv"
+
+books = pd.read_csv(domain + path + file)
+```
+
+## Hypotheses
+
+Our null hypothesis is that book cover color does not predict the book's genre while the alternate hypothesis is that book cover color does predict the book's genre and we study this question with data from `{python} f"{books.shape[0]}"` books^[These data are fictional and were created for teaching purposes.] where we know the book's genre (`book_genre`) and the book's cover color (`book_color`) such that we can conduct a chi2 test to see if these two variables are either independent or dependent (as it turns out our chi2 test will involve a `{python} f"{books['book_genre'].nunique()}"` x `{python} f"{books['book_color'].nunique()}"` test).
+
+# Results
+
+Following exploratory data analysis and a chi-squared test of independence we conclude that book cover color does not predict the book's genre.
+
+## Exploratory Data Analysis
+
+A simple cross-tabulation of our variables of interest provides an initial look at whether there is any apparent relationship between book cover color and book genre (see @tbl-crosstab).
+
+```{python}
+#| label: tbl-crosstab
+#| tbl-cap: "Cross-tabulation of book genre by book cover color."
+pd.crosstab(books['book_genre'], books['book_color'])
+```
+
+A cross-tabulation is merely a table of counts or percentages that summarizes the relationship between two categorical variables. The table can also be visualized as a heatmap to better understand the distribution of observations across the categories, as shown in @fig-heatmap.
+
+```{python}
+#| label: fig-heatmap
+#| fig-cap: "Heatmap of book genre by book cover color."
+fig, ax = plt.subplots(figsize=(8, 4))
+
+sns.heatmap(
+  pd.crosstab(books['book_genre'],
+  books['book_color']), annot=True, ax=ax)
+plt.show()
+```
+
+## Chi2 Analysis
+
+```{python}
+# Conduct the chi2 with chi2_contingency by passing the observed
+x2, pval, degf, _ = chi2_contingency(
+    pd.crosstab(
+        books['book_genre'],
+        books['book_color']))
+```
+
+Results: Chi2 Stat: `{python} f"{x2:.5f}"` - Pvalue: `{python} f"{pval:.5f}"` -
+Degrees of Freedom: `{python} f"{degf}"`.
+
+With a Chi2 statistic result of `{python} f"{x2:.5f}"` and a p-value nearly equal to `{python} f"{pval:.5f}"` (degrees of freedom `{python} f"{degf}"`) we ***fail to reject*** our null hypothesis and conclude that given these data, and given this analytical approach, there is no evidence to believe that a book's cover color may predict that book's genre.
+
+::: {.callout-important}
+Failing to reject the null hypothesis is not the same as proving that cover color and genre are independent. It means only that these data do not provide evidence of a relationship.
+:::
+
+# Discussion
+
+It is a sad day for UW-Madison book club members, the DSHB students thought they could deliver a **BIG WIN** for book club members and book afficionados world-wide; the search for a reproducible method that will predict book genre carries on!
+
+# References
+
+::: {#refs}
+:::
